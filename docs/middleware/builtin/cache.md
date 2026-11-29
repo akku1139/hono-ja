@@ -63,6 +63,23 @@ app.get(
 )
 ```
 
+## Returning 304 for cached responses
+
+A cache hit returns the stored response as it is. A request with `If-None-Match` gets a `200` with the full body, even if the ETag matches. To return `304 Not Modified` instead, register [ETag Middleware](/docs/middleware/builtin/etag) before the Cache middleware.
+
+```ts
+import { etag } from 'hono/etag'
+
+app.use(etag())
+app.get(
+  '*',
+  cache({
+    cacheName: 'my-app',
+    cacheControl: 'max-age=3600',
+  })
+)
+```
+
 ## QUERY リクエストのキャッシュ
 
 Cache ミドルウェアは、 [QUERY](https://www.rfc-editor.org/rfc/rfc10008.html) リクエストへのレスポンスもキャッシュします。 RFC 10008 の要件に従い、 QUERY リクエストのキャッシュキーにはリクエストコンテンツとその表現メタデータのダイジェストが組み込まれるため、ボディが異なるリクエストは個別にキャッシュされます。

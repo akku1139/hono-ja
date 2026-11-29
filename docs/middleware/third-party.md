@@ -20,6 +20,7 @@
 ### バリデーター
 
 - [Ajv Validator](https://github.com/honojs/middleware/tree/main/packages/ajv-validator)
+- [AllSwap Crypto Address Validator](https://allswap.io/tools/address-validator) ([GitHub](https://github.com/zhangglnuo-art/hono-address-validator))
 - [ArkType Validator](https://github.com/honojs/middleware/tree/main/packages/arktype-validator)
 - [Class Validator](https://github.com/honojs/middleware/tree/main/packages/class-validator)
 - [Conform Validator](https://github.com/honojs/middleware/tree/main/packages/conform-validator)
@@ -49,6 +50,7 @@
 ### Monitoring / Tracing
 
 - [Apitally (API monitoring & analytics)](https://docs.apitally.io/frameworks/hono)
+- [Auditstream (Database audit trail context)](https://auditstream.dev/docs/typescript/http/) ([GitHub](https://github.com/auditstream/auditstream-js))
 - [Highlight.io](https://www.highlight.io/docs/getting-started/backend-sdk/js/hono)
 - [LogTape (Logging)](https://logtape.org/manual/integrations#hono)
 - [OpenTelemetry](https://github.com/honojs/middleware/tree/main/packages/otel)
@@ -88,7 +90,6 @@
 ### Utilities
 
 - [Bun Compress](https://github.com/honojs/middleware/tree/main/packages/bun-compress)
-- [Cap Checkpoint](https://capjs.js.org/guide/middleware/hono.html)
 - [Event Emitter](https://github.com/honojs/middleware/tree/main/packages/event-emitter)
 - [Geo](https://github.com/ktkongtong/hono-geo-middleware/tree/main/packages/middleware)
 - [Guard Core (IP filtering, rate limiting, attack detection)](https://github.com/Guard-Core/guard-core-ts/tree/master/packages/hono)

@@ -173,7 +173,7 @@ app.get(
 Deno Deploy は、クラウド上で JavaScript や TypeScript アプリケーションを実行するサーバレスプラットフォームです。
 GitHub のデプロイと同様に、連携機能を通してアプリケーションをデプロイしたり実行したりする管理機能を提供します。
 
-Hono は Deno Deploy もサポートしています。 [公式ドキュメント](https://docs.deno.com/deploy/manual/)を参照してください。
+Hono は Deno Deploy もサポートしています。 [公式ドキュメント](https://docs.deno.com/deploy/)を参照してください。
 
 ## テスト
 

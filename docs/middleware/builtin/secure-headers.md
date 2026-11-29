@@ -73,6 +73,22 @@ app.use(
 | xXssProtection                  | [X-XSS-Protection](https://developer.mozilla.org/ja/docs/Web/HTTP/Headers/X-XSS-Protection)                                                    | 0                                                                          | True       |
 | permissionsPolicy               | [Permissions-Policy](https://developer.mozilla.org/ja/docs/Web/HTTP/Headers/Permissions-Policy)                                                | Usage: [Setting Permission-Policy](#setting-permission-policy)             | No Setting |
 
+## Keeping headers set by a handler
+
+The middleware sets its headers after the handler runs, so a header that the handler set itself is replaced. To keep it, set `overwrite` to `false`. Headers that the handler did not set are still added.
+
+```ts
+app.use(secureHeaders({ overwrite: false }))
+
+app.get('/uploads', (c) => {
+  // This stricter policy is kept
+  c.header('Content-Security-Policy', "default-src 'none'")
+  return c.html('<p>user content</p>')
+})
+```
+
+The default is `true`.
+
 ## Middleware Conflict
 
 同じヘッダーを操作するミドルウェアを扱う場合は、指定の順序に注意してください。
@@ -134,7 +150,7 @@ app.use(
       scriptSrcAttr: ["'none'"],
       scriptSrcElem: ["'self'"],
       styleSrc: ["'self'", 'https:', "'unsafe-inline'"],
-      styleSrcAttr: ['none'],
+      styleSrcAttr: ["'none'"],
       styleSrcElem: ["'self'", 'https:', "'unsafe-inline'"],
       upgradeInsecureRequests: [],
       workerSrc: ["'self'"],
@@ -191,7 +207,8 @@ const app = new Hono<{
 
 const myNonceGenerator: ContentSecurityPolicyOptionHandler = (c) => {
   // This function is called on every request.
-  const nonce = Math.random().toString(36).slice(2)
+  const bytes = crypto.getRandomValues(new Uint8Array(16))
+  const nonce = btoa(String.fromCharCode(...bytes))
   c.set('myNonce', nonce)
   return `'nonce-${nonce}'`
 }

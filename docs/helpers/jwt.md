@@ -68,6 +68,7 @@ verify(
   alg: 'HS256';
   issuer?: string | RegExp;
   aud?: string | string[] | RegExp;
+  typ?: string | string[];
 ): Promise<any>;
 
 ```
@@ -107,6 +108,10 @@ JWT の検証に使用される期待される issuer です。
 #### <Badge type="info" text="optional" /> aud: `string | string[] | RegExp`
 
 JWT の検証に使用される期待されるオーディエンスです。 これが設定されている場合、トークンは `aud` クレームを含んでいなければならず、少なくとも1つのオーディエンス値が一致する必要があります。
+
+#### <Badge type="info" text="optional" /> typ: `string | string[]`
+
+The expected `typ` header of the token, for example `at+jwt` for OAuth 2.0 access tokens. If this is set, the token must have one of these values. If this is not set, only `JWT` or no `typ` is accepted.
 
 ## `decode()`
 

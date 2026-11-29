@@ -197,8 +197,8 @@ bun add --dev @cloudflare/workers-types
 
 ## テスト
 
-テストのために `@cloudflare/vitest-pool-workers` が推奨されます。
-[例](https://github.com/honojs/examples)を読んで設定してください。
+テストのために `@cloudflare/vitest-plugin` が推奨されます。
+[Cloudflare Testing](/examples/cloudflare-vitest) を読んで設定してください。
 
 このようなアプリケーションに対して
 
@@ -236,7 +236,7 @@ const app = new Hono<{ Bindings: Bindings }>()
 // Access to environment values
 app.put('/upload/:key', async (c, next) => {
   const key = c.req.param('key')
-  await c.env.MY_BUCKET.put(key, c.req.body)
+  await c.env.MY_BUCKET.put(key, c.req.raw.body)
   return c.text(`Put ${key} successfully!`)
 })
 ```
@@ -256,7 +256,7 @@ const app = new Hono<{ Bindings: CloudflareBindings }>()
 
 app.put('/upload/:key', async (c, next) => {
   const key = c.req.param('key')
-  await c.env.MY_BUCKET.put(key, c.req.body)
+  await c.env.MY_BUCKET.put(key, c.req.raw.body)
   return c.text(`Put ${key} successfully!`)
 })
 ```

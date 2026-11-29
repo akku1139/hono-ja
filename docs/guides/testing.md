@@ -8,7 +8,7 @@
 このセクションでは、 Cloudflare Workers と [Vitest] を使ってテストしましょう。
 
 ::: tip
-Cloudflare は、 [@cloudflare/vitest-pool-workers](https://www.npmjs.com/package/@cloudflare/vitest-pool-workers) で [Vitest] を使用することを推奨しています。 詳細については、Cloudflare Workers のドキュメント内の [Vitest integration](https://developers.cloudflare.com/workers/testing/vitest-integration/) を参照してください。
+Cloudflare は、 [@cloudflare/vitest-plugin](https://www.npmjs.com/package/@cloudflare/vitest-plugin) で [Vitest] を使用することを推奨しています。 詳細については、Cloudflare Workers のドキュメント内の [Vitest integration](https://developers.cloudflare.com/workers/testing/vitest-integration/) を参照してください。
 :::
 
 ## Request と Response
